@@ -204,10 +204,10 @@ isn't the real picture yet.
 miner is pointed at** - `kawpowminer` just hashes whatever work the pool
 hands it, it doesn't care about chain history. But if you separately run
 your *own* wallet/node to check or spend that balance, make sure it's
-actually connecting to the current network (`sharecoin.duckdns.org:8443`/
-`10000`) rather than an old address left over from a past network
-migration - an outdated wallet pointed at a retired endpoint won't just
-fail to connect, it can also carry a stale genesis and quietly sync a
+actually connecting to the current network (`sharecoin.duckdns.org`, port
+`8443` for wallets/nodes, `10000` for the mining pool) rather than an old
+address left over from a past network migration - an outdated wallet
+pointed at a retired endpoint won't just fail to connect, it can also carry a stale genesis and quietly sync a
 long-dead fork instead, showing a permanently-zero balance even though
 your real rewards are sitting fine on the actual live chain.
 
