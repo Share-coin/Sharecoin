@@ -189,6 +189,19 @@ steps regardless of OS):
      (used to report found blocks) - kawpowminer doesn't support this
      method and disconnects shortly after receiving it. Log it locally
      instead.
+   - The seed hash must change on the first block of each new epoch
+     (every 7500 blocks). The original code tests the previous height
+     (`state.height % KAWPOW_EPOCH_LENGTH == 0`) before updating it, so
+     jobs for that first block carry the old epoch's seed and every share
+     is rejected. Compare epochs instead and recompute from the new height:
+     ```python
+     elif height_int // KAWPOW_EPOCH_LENGTH != state.height // KAWPOW_EPOCH_LENGTH:
+         seed_hash = bytes(32)
+         for _ in range(height_int // KAWPOW_EPOCH_LENGTH):
+             k = sha3.keccak_256()
+             k.update(seed_hash)
+             seed_hash = k.digest()
+     ```
 3. Run it pointed at your node's RPC port (`127.0.0.1:19710` by
    convention in this project's own scripts, credentials matching
    whatever you set with `-rpcuser`/`-rpcpassword`), then point miners
